@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Shadow & Elevation Tokens
+   Source: Figma Effect Styles
+   Base shadow: rgba(16,24,40,0.05) — warm near-black
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Shadow scale (Tailwind + Figma system) ─── */
+
+  /* xs — used on cards, badges, inputs */
+  --sf-shadow-xs:
+    0 0 0 1px rgba(0,0,0,0.06),
+    0px 1px 2px 0px rgba(16,24,40,0.05);
+
+  /* sm — used on dropdowns, small popovers */
+  --sf-shadow-sm:
+    0 0 0 1px rgba(0,0,0,0.06),
+    0px 1px 3px 0px rgba(16,24,40,0.10),
+    0px 1px 2px -1px rgba(16,24,40,0.06);
+
+  /* md — used on modals, dialogs */
+  --sf-shadow-md:
+    0 0 0 1px rgba(0,0,0,0.05),
+    0px 4px 6px -1px rgba(16,24,40,0.08),
+    0px 2px 4px -2px rgba(16,24,40,0.06);
+
+  /* lg — used on panels, sidebars, larger overlays */
+  --sf-shadow-lg:
+    0 0 0 1px rgba(0,0,0,0.04),
+    0px 10px 15px -3px rgba(16,24,40,0.08),
+    0px 4px 6px -4px rgba(16,24,40,0.03);
+
+  /* xl — used on full page overlays */
+  --sf-shadow-xl:
+    0 0 0 1px rgba(0,0,0,0.04),
+    0px 20px 25px -5px rgba(16,24,40,0.08),
+    0px 8px 10px -6px rgba(16,24,40,0.03);
+
+  /* 2xl — decorative / brand hero */
+  --sf-shadow-2xl:
+    0px 24px 50px -12px rgba(16,24,40,0.18);
+
+  /* inner — pressed states, inset inputs */
+  --sf-shadow-inner:
+    inset 0px 2px 4px rgba(0,0,0,0.06);
+
+  /* brand glow — primary CTA focus ring */
+  --sf-shadow-brand:
+    0 0 0 3px rgba(74, 34, 87, 0.3);
+
+  /* ─── Dark theme overrides ─── */
+}
+
+[data-sf-theme="dark"] {
+  --sf-shadow-xs:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0px 1px 2px 0px rgba(0,0,0,0.5);
+
+  --sf-shadow-sm:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0px 1px 3px 0px rgba(0,0,0,0.5),
+    0px 1px 2px -1px rgba(0,0,0,0.4);
+
+  --sf-shadow-md:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0px 4px 6px -1px rgba(0,0,0,0.4),
+    0px 2px 4px -2px rgba(0,0,0,0.3);
+
+  --sf-shadow-lg:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0px 10px 15px -3px rgba(0,0,0,0.5),
+    0px 4px 6px -4px rgba(0,0,0,0.3);
+
+  --sf-shadow-brand:
+    0 0 0 3px rgba(74, 34, 87, 0.35);
+}

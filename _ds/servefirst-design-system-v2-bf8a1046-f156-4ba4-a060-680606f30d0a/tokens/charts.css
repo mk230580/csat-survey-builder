@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Data-Viz / Chart Tokens
+   Categorical sequence leads with brand purple; positive /
+   negative follow the semantic success / danger tokens.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Categorical sequence (use in order) ─── */
+  --sf-chart-1: var(--sf-brand-500);   /* #4a2257 brand */
+  --sf-chart-2: #2563eb;            /* blue */
+  --sf-chart-3: #16a34a;            /* green */
+  --sf-chart-4: #eab308;            /* amber */
+  --sf-chart-5: #0d9488;            /* teal */
+  --sf-chart-6: #db2777;            /* pink */
+
+  /* ─── Brand monochrome ramp (single-metric charts) ─── */
+  --sf-chart-ramp-1: var(--sf-brand-200);
+  --sf-chart-ramp-2: var(--sf-brand-300);
+  --sf-chart-ramp-3: var(--sf-brand-400);
+  --sf-chart-ramp-4: var(--sf-brand-500);
+  --sf-chart-ramp-5: var(--sf-brand-700);
+
+  /* ─── Semantic ─── */
+  --sf-chart-positive: var(--sf-color-success);
+  --sf-chart-negative: var(--sf-color-danger);
+  --sf-chart-neutral:  var(--sf-neutral-400);
+
+  /* ─── Chart chrome ─── */
+  --sf-chart-grid:   var(--sf-border);
+  --sf-chart-axis:   var(--sf-foreground-muted);
+  --sf-chart-area-opacity: 0.12;   /* @kind other */ /* fills under lines */
+
+  /* ─── Chart layout / chrome tokens ─── */
+  --sf-chart-padding:      16px;                    /* @kind spacing */
+  --sf-chart-radius:       var(--sf-radius-md);     /* @kind radius */
+  --sf-chart-grid-color:   var(--sf-border);        /* @kind color */
+  --sf-chart-axis-color:   var(--sf-foreground-muted); /* @kind color */
+  --sf-chart-tooltip-bg:   var(--sf-foreground);    /* @kind color */
+  --sf-chart-tooltip-fg:   var(--sf-background);    /* @kind color */
+  --sf-chart-legend-gap:   14px;                    /* @kind spacing */
+  --sf-chart-threshold:    var(--sf-color-danger);  /* @kind color */
+  --sf-chart-benchmark:    var(--sf-foreground-muted); /* @kind color */
+  --sf-chart-goal:         var(--sf-color-success); /* @kind color */
+}
+
+[data-sf-theme="dark"] {
+  --sf-chart-1: var(--sf-brand-400);
+  --sf-chart-2: #60a5fa;
+  --sf-chart-3: #4ade80;
+  --sf-chart-4: #facc15;
+  --sf-chart-5: #2dd4bf;
+  --sf-chart-6: #f472b6;
+}
+
+[data-sf-tenant="aramark"] {
+  --sf-chart-1: #ef4444;
+  --sf-chart-ramp-1: #fecaca;
+  --sf-chart-ramp-2: #fca5a5;
+  --sf-chart-ramp-3: #f87171;
+  --sf-chart-ramp-4: #ef4444;
+  --sf-chart-ramp-5: #b91c1c;
+}

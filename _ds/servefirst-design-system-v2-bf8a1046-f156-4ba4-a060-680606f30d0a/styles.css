@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Design System — Global Entry Point
+   Import this single file to get all tokens, fonts, and
+   base styles for any ServeFirst surface.
+
+   Token flow:
+     Figma Variables → CSS custom properties → Tailwind → shadcn/ui → Components
+
+   Theme switching:  data-sf-theme="dark"
+   Brand switching:  data-sf-tenant="aramark"
+   ═══════════════════════════════════════════════════════════ */
+
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/shadows.css';
+@import './tokens/icons.css';
+@import './tokens/charts.css';
+@import './tokens/motion.css';

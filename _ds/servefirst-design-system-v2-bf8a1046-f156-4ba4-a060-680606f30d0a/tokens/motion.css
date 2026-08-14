@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Motion, Z-index, Blur & Gradient Tokens
+   Functional motion only — short, eased, reduced-motion aware.
+   Single source of truth so components stop hardcoding timings.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Duration ─── */
+  --sf-duration-instant:  80ms;  /* @kind other */
+  --sf-duration-fast:     130ms; /* @kind other */
+  --sf-duration-base:     200ms; /* @kind other */
+  --sf-duration-slow:     320ms; /* @kind other */
+  --sf-duration-slower:   480ms; /* @kind other */
+
+  /* ─── Easing ─── */
+  --sf-ease-standard: cubic-bezier(0.2, 0, 0, 1);     /* @kind other */
+  --sf-ease-out:      cubic-bezier(0, 0, 0.2, 1);     /* @kind other */
+  --sf-ease-in:       cubic-bezier(0.4, 0, 1, 1);     /* @kind other */
+  --sf-ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);   /* @kind other */
+  --sf-ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+
+  /* ─── Ready-made transitions ─── */
+  --sf-transition-colors: color var(--sf-duration-fast) var(--sf-ease-standard), background-color var(--sf-duration-fast) var(--sf-ease-standard), border-color var(--sf-duration-fast) var(--sf-ease-standard), box-shadow var(--sf-duration-fast) var(--sf-ease-standard); /* @kind other */
+  --sf-transition-transform: transform var(--sf-duration-base) var(--sf-ease-standard); /* @kind other */
+  --sf-transition-opacity: opacity var(--sf-duration-base) var(--sf-ease-standard); /* @kind other */
+
+  /* ─── Z-index scale ─── */
+  --sf-z-base:        0;    /* @kind other */
+  --sf-z-raised:      10;   /* @kind other */
+  --sf-z-dropdown:    1000; /* @kind other */
+  --sf-z-sticky:      1100; /* @kind other */
+  --sf-z-overlay:     1200; /* @kind other */
+  --sf-z-modal:       1300; /* @kind other */
+  --sf-z-popover:     1400; /* @kind other */
+  --sf-z-tooltip:     1500; /* @kind other */
+  --sf-z-toast:       1600; /* @kind other */
+
+  /* ─── Blur (backdrop & glass) ─── */
+  --sf-blur-sm:   4px;   /* @kind other */
+  --sf-blur-md:   8px;   /* @kind other */
+  --sf-blur-lg:   16px;  /* @kind other */
+  --sf-blur-xl:   24px;  /* @kind other */
+  --sf-glass-bg:       rgba(255, 255, 255, 0.72);
+  --sf-glass-border:   rgba(255, 255, 255, 0.5);
+
+  /* ─── Gradients (brand) ─── */
+  --sf-gradient-brand:    linear-gradient(135deg, var(--sf-gradient-1) 0%, var(--sf-gradient-2) 55%, var(--sf-gradient-3) 100%); /* @kind other */
+  --sf-gradient-ai:       linear-gradient(135deg, var(--sf-secondary) 0%, var(--sf-accent) 100%); /* @kind other */
+  --sf-gradient-hero:     linear-gradient(135deg, var(--sf-brand-900) 0%, var(--sf-brand-700) 100%); /* @kind other */
+  --sf-gradient-sheen:    linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%); /* @kind other */
+
+  /* ─── Elevation aliases (semantic → shadow scale) ─── */
+  --sf-elevation-flat:    none; /* @kind shadow */
+  --sf-elevation-raised:  var(--sf-shadow-xs);   /* @kind shadow */
+  --sf-elevation-overlay: var(--sf-shadow-sm);   /* @kind shadow */
+  --sf-elevation-modal:   var(--sf-shadow-md);   /* @kind shadow */
+  --sf-elevation-panel:   var(--sf-shadow-lg);   /* @kind shadow */
+  --sf-elevation-hero:    var(--sf-shadow-2xl);  /* @kind shadow */
+}
+
+[data-sf-theme="dark"] {
+  --sf-glass-bg:      rgba(23, 23, 23, 0.72);
+  --sf-glass-border:  rgba(255, 255, 255, 0.08);
+}
+
+/* Respect reduced-motion globally — components inherit short/no transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sf-duration-instant: 0ms; /* @kind other */
+    --sf-duration-fast:    0ms; /* @kind other */
+    --sf-duration-base:    0ms; /* @kind other */
+    --sf-duration-slow:    0ms; /* @kind other */
+    --sf-duration-slower:  0ms; /* @kind other */
+  }
+}

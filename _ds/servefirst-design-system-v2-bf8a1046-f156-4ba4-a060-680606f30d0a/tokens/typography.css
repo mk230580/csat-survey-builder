@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Typography Tokens
+   Font: Poppins (sans), Inter (UI data/tables), JetBrains Mono (mono), iBrand (display)
+   Note: iBrand self-hosted from /fonts; Poppins/Inter/JetBrains Mono via Google Fonts CDN.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Google Fonts fallback (substituted for production font files) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* iBrand — brand display face (print + hero display). Self-hosted from /fonts.
+   --sf-font-display falls back to Poppins where iBrand isn't needed. */
+@font-face {
+  font-family: 'iBrand';
+  src: url('../fonts/Ibrand.woff2') format('woff2'),
+       url('../fonts/Ibrand.woff') format('woff'),
+       url('../fonts/Ibrand.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Font families */
+  --sf-font-sans:  'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-ui:    'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sf-font-display: 'iBrand', 'Poppins', system-ui, sans-serif;
+
+  /* Font weights */
+  --sf-font-regular:   400;
+  --sf-font-medium:    500;
+  --sf-font-semibold:  600;
+  --sf-font-bold:      700;
+
+  /* ─── Desktop type scale ─── */
+  /* Display */
+  --sf-text-d3xl-size:    96px;
+  --sf-text-d3xl-weight:  700;
+  --sf-text-d3xl-leading: 1.05;
+  --sf-text-d3xl-tracking: -0.03em;
+
+  --sf-text-d2xl-size:    72px;
+  --sf-text-d2xl-weight:  700;
+  --sf-text-d2xl-leading: 1.08;
+  --sf-text-d2xl-tracking: -0.02em;
+
+  --sf-text-dxl-size:     60px;
+  --sf-text-dxl-weight:   700;
+  --sf-text-dxl-leading:  1.1;
+  --sf-text-dxl-tracking: -0.02em;
+
+  --sf-text-dlg-size:     48px;
+  --sf-text-dlg-weight:   600;
+  --sf-text-dlg-leading:  1.15;
+  --sf-text-dlg-tracking: -0.015em;
+
+  --sf-text-dmd-size:     36px;
+  --sf-text-dmd-weight:   600;
+  --sf-text-dmd-leading:  1.2;
+  --sf-text-dmd-tracking: -0.01em;
+
+  --sf-text-dsm-size:     30px;
+  --sf-text-dsm-weight:   600;
+  --sf-text-dsm-leading:  1.2;
+  --sf-text-dsm-tracking: -0.005em;
+
+  /* Headings */
+  --sf-text-h1-size:    36px;
+  --sf-text-h1-weight:  700;
+  --sf-text-h1-leading: 1.25;
+  --sf-text-h1-tracking: -0.01em;
+
+  --sf-text-h2-size:    30px;
+  --sf-text-h2-weight:  600;
+  --sf-text-h2-leading: 1.3;
+  --sf-text-h2-tracking: -0.005em;
+
+  --sf-text-h3-size:    24px;
+  --sf-text-h3-weight:  600;
+  --sf-text-h3-leading: 1.35;
+  --sf-text-h3-tracking: 0;
+
+  --sf-text-h4-size:    20px;
+  --sf-text-h4-weight:  600;
+  --sf-text-h4-leading: 1.4;
+  --sf-text-h4-tracking: 0;
+
+  --sf-text-h5-size:    18px;
+  --sf-text-h5-weight:  600;
+  --sf-text-h5-leading: 1.45;
+
+  --sf-text-h6-size:    16px;
+  --sf-text-h6-weight:  600;
+  --sf-text-h6-leading: 1.5;
+
+  /* Body */
+  --sf-text-xl-size:    20px;
+  --sf-text-xl-leading: 1.6;
+
+  --sf-text-lg-size:    18px;
+  --sf-text-lg-leading: 1.65;
+
+  --sf-text-md-size:    16px;
+  --sf-text-md-leading: 1.6;
+
+  --sf-text-sm-size:    14px;
+  --sf-text-sm-leading: 1.57;
+
+  --sf-text-xs-size:    12px;
+  --sf-text-xs-leading: 1.5;
+
+  --sf-text-2xs-size:   11px;
+  --sf-text-2xs-leading: 1.45;
+
+  /* Label (UI elements) */
+  --sf-text-label-lg:   14px;
+  --sf-text-label-md:   13px;
+  --sf-text-label-sm:   12px;
+  --sf-text-label-xs:   11px;
+
+  /* ─── High-density data tables (Inter / --sf-font-ui) ─── */
+  /* Tuned for scannable rows: tight leading, smaller steps. */
+  --sf-text-data-lg:        14px;
+  --sf-text-data-lg-leading: 1.4;
+  --sf-text-data-md:        13px;
+  --sf-text-data-md-leading: 1.38;
+  --sf-text-data-sm:        12px;
+  --sf-text-data-sm-leading: 1.35;
+  --sf-text-data-xs:        11px;
+  --sf-text-data-xs-leading: 1.3;
+  --sf-text-data-tracking:  0;       /* tabular, no negative tracking */
+  --sf-text-data-numeric:   "tnum" 1, "lnum" 1;  /* tabular + lining figures */
+
+  /* ─── Kiosk typography (distance + large touch) ─── */
+  /* Bigger everything; read from ~1m away, glove-friendly targets. */
+  --sf-text-kiosk-display:  64px;
+  --sf-text-kiosk-display-leading: 1.05;
+  --sf-text-kiosk-h1:       44px;
+  --sf-text-kiosk-h1-leading: 1.15;
+  --sf-text-kiosk-h2:       32px;
+  --sf-text-kiosk-h2-leading: 1.25;
+  --sf-text-kiosk-body:     22px;
+  --sf-text-kiosk-body-leading: 1.5;
+  --sf-text-kiosk-label:    18px;
+  --sf-text-kiosk-touch-min: 60px;   /* kiosk hit target (> WCAG 44) */
+
+  /* ─── Mobile typography (thumb-zone, 375–428px) ─── */
+  --sf-text-mobile-display: 40px;
+  --sf-text-mobile-display-leading: 1.1;
+  --sf-text-mobile-h1:      28px;
+  --sf-text-mobile-h1-leading: 1.2;
+  --sf-text-mobile-h2:      22px;
+  --sf-text-mobile-h2-leading: 1.3;
+  --sf-text-mobile-body:    16px;    /* never below 16 — prevents iOS zoom */
+  --sf-text-mobile-body-leading: 1.55;
+  --sf-text-mobile-label:   14px;
+  --sf-text-mobile-caption: 13px;
+
+  /* ─── Tablet scale adjustments ─── */
+  /* Applied via @media (max-width: 1024px) in consuming projects */
+  --sf-text-d3xl-tablet: 72px;
+  --sf-text-dlg-tablet:  36px;
+  --sf-text-h2-tablet:   30px;
+
+  /* ─── Mobile scale adjustments ─── */
+  --sf-text-d3xl-mobile: 48px;
+  --sf-text-dlg-mobile:  30px;
+  --sf-text-h2-mobile:   24px;
+}
+
+/* Global base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sf-font-sans);
+  font-size: var(--sf-text-md-size);
+  line-height: var(--sf-text-md-leading);
+  color: var(--sf-foreground, #171717);
+  background-color: var(--sf-background, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-wrap: pretty;
+}

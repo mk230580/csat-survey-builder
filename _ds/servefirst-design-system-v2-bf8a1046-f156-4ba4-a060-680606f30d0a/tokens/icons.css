@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Icon Tokens
+   Sizes map to SF spacing tokens; colors map to semantic
+   tokens so they switch automatically with data-sf-theme /
+   data-sf-tenant. Never hardcode icon colors.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Icon sizes ─── */
+  --sf-icon-xs:   12px;   /* spacing/component/xs */
+  --sf-icon-sm:   16px;   /* spacing/component/sm */
+  --sf-icon-md:   20px;   /* spacing/component/md */
+  --sf-icon-lg:   24px;   /* spacing/component/lg */
+  --sf-icon-xl:   32px;   /* spacing/component/xl */
+  --sf-icon-2xl:  40px;   /* spacing/component/xxl */
+
+  /* ─── Icon semantic colors (theme + brand aware) ─── */
+  --sf-icon-color-default:  var(--sf-foreground);
+  --sf-icon-color-muted:    var(--sf-foreground-muted);
+  --sf-icon-color-inverse:  var(--sf-foreground-on-brand);
+  --sf-icon-color-brand:    var(--sf-primary);
+  --sf-icon-color-success:  var(--sf-color-success);
+  --sf-icon-color-warning:  var(--sf-color-warning);
+  --sf-icon-color-danger:   var(--sf-color-danger);
+  --sf-icon-color-info:     var(--sf-color-info);
+  --sf-icon-color-disabled: var(--sf-foreground-disabled);
+
+  /* ─── Icon stroke (Lucide outline style) ─── */
+  --sf-icon-stroke: 1.75px;
+}

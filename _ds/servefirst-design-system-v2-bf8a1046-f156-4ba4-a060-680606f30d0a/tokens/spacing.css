@@ -1,0 +1,101 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Spacing Tokens
+   Base: 4px (Tailwind-compatible scale)
+   Component spacing varies by platform: Web / Tablet / Mobile
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Base spacing scale ─── */
+  --sf-space-0:    0px;
+  --sf-space-0-5:  2px;
+  --sf-space-1:    4px;
+  --sf-space-1-5:  6px;
+  --sf-space-2:    8px;
+  --sf-space-2-5:  10px;
+  --sf-space-3:    12px;
+  --sf-space-3-5:  14px;
+  --sf-space-4:    16px;
+  --sf-space-5:    20px;
+  --sf-space-6:    24px;
+  --sf-space-7:    28px;
+  --sf-space-8:    32px;
+  --sf-space-9:    36px;
+  --sf-space-10:   40px;
+  --sf-space-11:   44px;
+  --sf-space-12:   48px;
+  --sf-space-14:   56px;
+  --sf-space-16:   64px;
+  --sf-space-20:   80px;
+  --sf-space-24:   96px;
+  --sf-space-28:   112px;
+  --sf-space-32:   128px;
+  --sf-space-36:   144px;
+  --sf-space-40:   160px;
+  --sf-space-48:   192px;
+  --sf-space-56:   224px;
+  --sf-space-64:   256px;
+
+  /* ─── Component spacing — Web (default) ─── */
+  --sf-comp-xs:    4px;
+  --sf-comp-sm:    8px;
+  --sf-comp-md:    12px;
+  --sf-comp-lg:    20px;
+  --sf-comp-xl:    24px;
+  --sf-comp-xxl:   32px;
+
+  /* ─── Layout spacing ─── */
+  --sf-layout-xs:           16px;
+  --sf-layout-sm:           24px;
+  --sf-layout-md:           32px;
+  --sf-layout-lg:           48px;
+  --sf-layout-xl:           64px;
+  --sf-layout-section-gap:  64px;
+  --sf-layout-section-lg:   80px;
+
+  /* ─── Touch / hit target minimums ─── */
+  --sf-touch-min:           44px;   /* WCAG 2.1 AA min */
+  --sf-touch-comfortable:   48px;
+
+  /* ─── Border radius ─── */
+  --sf-radius-none:    0px;
+  --sf-radius-xs:      4px;
+  --sf-radius-sm:      6px;
+  --sf-radius:         8px;    /* default — used by most components */
+  --sf-radius-md:      10px;   /* shadcn default 0.625rem */
+  --sf-radius-lg:      12px;
+  --sf-radius-xl:      16px;
+  --sf-radius-2xl:     20px;
+  --sf-radius-3xl:     24px;
+  --sf-radius-full:    9999px;
+
+  /* ─── Container breakpoints ─── */
+  --sf-container-sm:   640px;
+  --sf-container-md:   768px;
+  --sf-container-lg:   1024px;
+  --sf-container-xl:   1280px;
+  --sf-container-2xl:  1536px;
+}
+
+/* ─── Tablet component spacing adjustments ─── */
+@media (max-width: 1024px) {
+  :root {
+    --sf-comp-xs:  4px;
+    --sf-comp-sm:  8px;
+    --sf-comp-md:  14px;
+    --sf-comp-lg:  22px;
+    --sf-comp-xl:  28px;
+    --sf-comp-xxl: 36px;
+  }
+}
+
+/* ─── Mobile component spacing adjustments ─── */
+@media (max-width: 640px) {
+  :root {
+    --sf-comp-xs:  6px;
+    --sf-comp-sm:  10px;
+    --sf-comp-md:  16px;
+    --sf-comp-lg:  24px;
+    --sf-comp-xl:  32px;
+    --sf-comp-xxl: 40px;
+  }
+}

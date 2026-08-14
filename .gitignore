@@ -1,0 +1,7 @@
+# System files
+Thumbs.db
+.DS_Store
+
+# Temporary / Cache
+*.tmp
+*.log

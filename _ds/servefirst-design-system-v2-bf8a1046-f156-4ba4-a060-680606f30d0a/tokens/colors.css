@@ -1,0 +1,418 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Color Tokens
+   Source: Figma Variables — Brand, Theme, Status collections
+   Primary: #4a2257 (brand-500, SF Plum) — single source of truth
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Brand scale ─── */
+:root {
+  --sf-brand-50:  #f5f0f7;
+  --sf-brand-100: #e8dbed;
+  --sf-brand-200: #d4bae0;
+  --sf-brand-300: #b891cc;
+  --sf-brand-400: #9966b3;
+  --sf-brand-500: #4a2257;   /* PRIMARY — SF Plum — LOCKED */
+  --sf-brand-600: #3d1c49;
+  --sf-brand-700: #31163b;
+  --sf-brand-800: #24102b;
+  --sf-brand-900: #180b1d;
+  --sf-brand-950: #0c060f;
+}
+
+/* ─── Neutral scale (zinc-based) ─── */
+:root {
+  --sf-neutral-50:  #fafafa;
+  --sf-neutral-100: #f5f5f5;
+  --sf-neutral-200: #e5e5e5;
+  --sf-neutral-300: #d4d4d4;
+  --sf-neutral-400: #a3a3a3;
+  --sf-neutral-500: #737373;
+  --sf-neutral-600: #525252;
+  --sf-neutral-700: #404040;
+  --sf-neutral-800: #262626;
+  --sf-neutral-900: #171717;
+  --sf-neutral-950: #0a0a0a;
+}
+
+/* ─── Status / semantic colors ─── */
+:root {
+  --sf-color-success:        #16a34a;
+  --sf-color-success-subtle: #f0fdf4;
+  --sf-color-success-muted:  #dcfce7;
+  --sf-color-success-text:   #15803d;
+
+  --sf-color-warning:        #eab308;
+  --sf-color-warning-subtle: #fefce8;
+  --sf-color-warning-muted:  #fef9c3;
+  --sf-color-warning-text:   #854d0e;
+
+  --sf-color-danger:         #dc2626;
+  --sf-color-danger-subtle:  #fef2f2;
+  --sf-color-danger-muted:   #fee2e2;
+  --sf-color-danger-text:    #b91c1c;
+
+  --sf-color-info:           #2563eb;
+  --sf-color-info-subtle:    #eff6ff;
+  --sf-color-info-muted:     #dbeafe;
+  --sf-color-info-text:      #1d4ed8;
+}
+
+/* ─── ServeFirst Light (default) ─── */
+:root {
+  /* Backgrounds */
+  --sf-background:              #ffffff;
+  --sf-background-secondary:    #fafafa;
+  --sf-background-tertiary:     #f5f5f5;
+  --sf-background-brand-subtle: var(--sf-brand-50);
+  --sf-background-brand-strong: var(--sf-brand-800);
+
+  /* Foregrounds */
+  --sf-foreground:              #171717;
+  --sf-foreground-secondary:    #525252;
+  --sf-foreground-muted:        #737373;
+  --sf-foreground-disabled:     #a3a3a3;
+  --sf-foreground-on-brand:     #ffffff;
+
+  /* Borders */
+  --sf-border:                  #e5e5e5;
+  --sf-border-strong:           #d4d4d4;
+  --sf-border-subtle:           #f0f0f0;
+  --sf-border-focus:            var(--sf-primary);
+  --sf-border-error:            var(--sf-color-danger);
+  --sf-border-success:          var(--sf-color-success);
+
+  /* Focus ring (theme + tenant aware) */
+  --sf-focus-ring:              0 0 0 3px rgba(74, 34, 87, 0.35);
+
+  /* Brand / Primary semantic */
+  --sf-primary:                 var(--sf-brand-500);
+  --sf-primary-hover:           var(--sf-brand-600);
+  --sf-primary-pressed:         var(--sf-brand-700);
+  --sf-primary-subtle:          var(--sf-brand-50);
+  --sf-primary-muted:           var(--sf-brand-100);
+  --sf-primary-foreground:      #ffffff;
+
+  /* Secondary & accent (brand) */
+  --sf-secondary:               #9341DF;  /* SF Lavender */
+  --sf-secondary-hover:         #7d2fc4;
+  --sf-secondary-subtle:        #f6eefe;
+  --sf-secondary-muted:         #ecdcfb;
+  --sf-accent:                  #DA35FF;  /* SF Mulberry */
+
+  /* Enterprise accent — EVA */
+  --sf-accent-900:              #501B6C;
+
+  /* EVA semantic tokens — enterprise intelligence layer, not consumer AI */
+  --eva-primary:                var(--sf-accent-900);
+  --eva-primary-soft:           rgba(80,27,108,0.08);
+  --eva-primary-subtle:         rgba(80,27,108,0.04);
+  --eva-primary-border:         rgba(80,27,108,0.18);
+  --eva-primary-hover:          rgba(80,27,108,0.12);
+  --eva-primary-active:         rgba(80,27,108,0.22);
+  --eva-primary-focus:          rgba(80,27,108,0.32);
+  --eva-primary-glow:           rgba(80,27,108,0.20);
+  --eva-on-primary:             #ffffff;
+
+  /* AI / Eva surface — mapped onto EVA tokens (kept for back-compat) */
+  --sf-eva:                     var(--eva-primary);
+  --sf-ai-bg:                   var(--eva-primary-subtle);
+  --sf-ai-border:               var(--eva-primary-border);
+  --sf-ai-fg:                   var(--eva-primary);
+  --sf-ai-icon:                 var(--eva-primary);
+  --sf-ai-glow:                 var(--eva-primary-glow);
+
+  --sf-card-bg:                 #ffffff;
+  --sf-card-border:             #e5e5e5;
+  --sf-card-foreground:         #171717;
+
+  /* Input */
+  --sf-input-bg:                #ffffff;
+  --sf-input-border:            #d4d4d4;
+  --sf-input-border-focus:      var(--sf-brand-500);
+  --sf-input-ring:              rgba(74, 34, 87, 0.2);
+  --sf-input-placeholder:       #a3a3a3;
+
+  /* Sidebar */
+  --sf-sidebar-bg:              #ffffff;
+  --sf-sidebar-border:          #e5e5e5;
+  --sf-sidebar-item-hover:      var(--sf-brand-50);
+  --sf-sidebar-item-active:     var(--sf-brand-100);
+  --sf-sidebar-item-active-text: var(--sf-brand-700);
+  --sf-sidebar-icon:            #737373;
+  --sf-sidebar-icon-active:     var(--sf-brand-600);
+
+  /* App Navigation (dark ink sidebar — Figma Navigation.fig)
+     Constant across light/dark themes by design. */
+  --sf-nav-bg:            #12121a;
+  --sf-nav-border:        #2a2735;
+  --sf-nav-surface:       #1a1a24;
+  --sf-nav-divider:       #221f2c;
+  --sf-nav-fg:            #f4f1f8;
+  --sf-nav-fg-secondary:  #cfcbd8;
+  --sf-nav-fg-muted:      #a49fb0;
+  --sf-nav-fg-faint:      #6e6a7a;
+  --sf-nav-section:       #635f70;
+  --sf-nav-hover:         #2b2639;
+  --sf-nav-active:        #2a1f33;
+  --sf-nav-accent:        #b780d8;
+  --sf-nav-accent-soft:   #d9b9f2;
+  --sf-nav-accent-ring:   rgba(183, 128, 216, 0.25);
+  --sf-nav-badge-bg:      rgba(183, 128, 216, 0.2);
+  --sf-nav-badge-border:  rgba(183, 128, 216, 0.3);
+  --sf-nav-logo-shadow:   0px 2px 8px 0px rgba(143, 99, 170, 0.25);
+  --sf-nav-surface-raised: #22222e;
+  --sf-nav-danger:        #ff8872;
+
+  /* App Header (light top bar — Figma Header.fig) — cool-tinted neutrals */
+  --sf-header-bg:          #ffffff;
+  --sf-header-border:      #dce1ef;
+  --sf-header-fg:          #324054;
+  --sf-header-fg-muted:    #768ea7;
+  --sf-header-kbd:         #8c96b0;
+  --sf-header-search-bg:   #fcfcfc;
+  --sf-header-ink:         #0d101c;
+  --sf-header-desc:        #61677f;
+  --sf-header-eva-bg:      #f3e8fa;
+  --sf-header-eva-border:  #e6d5f2;
+  --sf-header-eva-fg:      #6f4e86;
+  --sf-header-eva-icon:    #8f63aa;
+  --sf-header-pill-bg:     #faf1ff;
+  --sf-header-unread-bg:   #fcfafe;
+  --sf-header-row-border:  #efefef;
+  --sf-header-pop-shadow:  0px 12px 32px 0px rgba(13, 16, 28, 0.12);
+
+  /* Brand gradients */
+  --sf-gradient-1:              var(--sf-brand-900);
+  --sf-gradient-2:              var(--sf-brand-800);
+  --sf-gradient-3:              var(--sf-brand-700);
+
+  /* Overlay */
+  --sf-overlay:                 rgba(0, 0, 0, 0.5);
+  --sf-overlay-subtle:          rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Dark theme ─── */
+[data-sf-theme="dark"] {
+  --sf-header-bg:          #12121a;
+  --sf-header-border:      #2a2735;
+  --sf-header-fg:          #cfcbd8;
+  --sf-header-fg-muted:    #a49fb0;
+  --sf-header-kbd:         #6e6a7a;
+  --sf-header-search-bg:   #1a1a24;
+  --sf-header-ink:         #f4f1f8;
+  --sf-header-desc:        #a49fb0;
+  --sf-header-eva-bg:      #2a1f33;
+  --sf-header-eva-border:  #4a2257;
+  --sf-header-eva-fg:      #d9b9f2;
+  --sf-header-eva-icon:    #b780d8;
+  --sf-header-pill-bg:     #2a1f33;
+  --sf-header-unread-bg:   #1a1a24;
+  --sf-header-row-border:  #221f2c;
+  --sf-header-pop-shadow:  0px 12px 32px 0px rgba(0, 0, 0, 0.45);
+
+  --sf-background:              #0a0a0a;
+  --sf-background-secondary:    #171717;
+  --sf-background-tertiary:     #262626;
+  --sf-background-brand-subtle: var(--sf-brand-950);
+  --sf-background-brand-strong: var(--sf-brand-500);
+
+  --sf-foreground:              #fafafa;
+  --sf-foreground-secondary:    #a3a3a3;
+  --sf-foreground-muted:        #737373;
+  --sf-foreground-disabled:     #525252;
+
+  --sf-border:                  rgba(255,255,255,0.1);
+  --sf-border-strong:           rgba(255,255,255,0.15);
+  --sf-border-subtle:           rgba(255,255,255,0.06);
+  --sf-border-focus:            var(--sf-brand-300);
+  --sf-border-error:            #f87171;
+  --sf-border-success:          #4ade80;
+
+  --sf-primary:                 var(--sf-brand-400);
+  --sf-primary-hover:           var(--sf-brand-300);
+  --sf-primary-pressed:         var(--sf-brand-200);
+  --sf-primary-subtle:          var(--sf-brand-950);
+  --sf-primary-muted:           var(--sf-brand-900);
+  --sf-primary-foreground:      #0a0a0a;
+
+  /* Secondary & accent (brand) — dark */
+  --sf-secondary:               #b780d8;
+  --sf-secondary-hover:         #c79ce2;
+  --sf-secondary-subtle:        #241730;
+  --sf-secondary-muted:         #2f1f3f;
+  --sf-accent:                  #e574ff;
+
+  /* EVA semantic tokens — dark */
+  --eva-primary:                #b27ed1;
+  --eva-primary-soft:           rgba(178,126,209,0.14);
+  --eva-primary-subtle:         rgba(178,126,209,0.08);
+  --eva-primary-border:         rgba(178,126,209,0.28);
+  --eva-primary-hover:          rgba(178,126,209,0.18);
+  --eva-primary-active:         rgba(178,126,209,0.30);
+  --eva-primary-focus:          rgba(178,126,209,0.40);
+  --eva-primary-glow:           rgba(178,126,209,0.28);
+  --eva-on-primary:             #1a0f22;
+
+  --sf-eva:                     var(--eva-primary);
+  --sf-ai-bg:                   var(--eva-primary-subtle);
+  --sf-ai-border:               var(--eva-primary-border);
+  --sf-ai-fg:                   var(--eva-primary);
+  --sf-ai-icon:                 var(--eva-primary);
+  --sf-ai-glow:                 var(--eva-primary-glow);
+
+  --sf-card-bg:                 #171717;
+  --sf-card-border:             rgba(255,255,255,0.08);
+  --sf-card-foreground:         #fafafa;
+
+  --sf-input-bg:                #171717;
+  --sf-input-border:            rgba(255,255,255,0.15);
+  --sf-input-border-focus:      var(--sf-brand-300);
+  --sf-input-ring:              rgba(184, 145, 204, 0.4);
+  --sf-input-placeholder:       #525252;
+
+  --sf-sidebar-bg:              #0a0a0a;
+  --sf-sidebar-border:          rgba(255,255,255,0.08);
+  --sf-sidebar-item-hover:      rgba(74, 34, 87, 0.1);
+  --sf-sidebar-item-active:     rgba(74, 34, 87, 0.15);
+  --sf-sidebar-item-active-text: var(--sf-brand-300);
+
+  --sf-color-success:           #22c55e;
+  --sf-color-danger:            #ef4444;
+  --sf-color-warning:           #eab308;
+  --sf-color-success-text:      #4ade80;
+  --sf-color-warning-text:      #fde047;
+  --sf-color-danger-text:       #f87171;
+  --sf-color-info-text:         #60a5fa;
+  --sf-color-success-muted:     #14321f;
+  --sf-color-warning-muted:     #3a2e0a;
+  --sf-color-danger-muted:      #3a1515;
+  --sf-color-info-muted:        #16243f;
+  --sf-color-success-subtle:    #0e2417;
+  --sf-color-warning-subtle:    #2a2208;
+  --sf-color-danger-subtle:     #2a0f0f;
+  --sf-color-info-subtle:       #0f1a30;
+
+  /* Focus ring (theme-aware) */
+  --sf-focus-ring:              0 0 0 3px rgba(184, 145, 204, 0.45);
+
+  --sf-overlay:                 rgba(0, 0, 0, 0.75);
+}
+
+/* ─── Aramark brand override ─── */
+[data-sf-tenant="aramark"] {
+  --sf-primary:                 #ef4444;
+  --sf-primary-hover:           #dc2626;
+  --sf-primary-pressed:         #b91c1c;
+  --sf-primary-subtle:          #fef2f2;
+  --sf-primary-muted:           #fee2e2;
+  --sf-primary-foreground:      #ffffff;
+
+  /* Secondary & accent — Aramark keeps the red family for AI cues */
+  --sf-secondary:               #dc2626;
+  --sf-secondary-hover:         #b91c1c;
+  --sf-secondary-subtle:        #fef2f2;
+  --sf-secondary-muted:         #fee2e2;
+  --sf-accent:                  #f87171;
+
+  --eva-primary:                #b91c1c;
+  --eva-primary-soft:           rgba(185,28,28,0.08);
+  --eva-primary-subtle:         rgba(185,28,28,0.04);
+  --eva-primary-border:         rgba(185,28,28,0.18);
+  --eva-primary-hover:          rgba(185,28,28,0.12);
+  --eva-primary-active:         rgba(185,28,28,0.22);
+  --eva-primary-focus:          rgba(185,28,28,0.32);
+  --eva-primary-glow:           rgba(185,28,28,0.20);
+  --eva-on-primary:             #ffffff;
+
+  --sf-eva:                     var(--eva-primary);
+  --sf-ai-bg:                   var(--eva-primary-subtle);
+  --sf-ai-border:               var(--eva-primary-border);
+  --sf-ai-fg:                   var(--eva-primary);
+  --sf-ai-icon:                 var(--eva-primary);
+  --sf-ai-glow:                 var(--eva-primary-glow);
+
+
+  --sf-input-border-focus:      #ef4444;
+  --sf-input-ring:              rgba(239, 68, 68, 0.2);
+
+  --sf-sidebar-item-hover:      #fef2f2;
+  --sf-sidebar-item-active:     #fee2e2;
+  --sf-sidebar-item-active-text: #b91c1c;
+  --sf-sidebar-icon-active:     #dc2626;
+
+  --sf-gradient-1:              #7f1d1d;
+  --sf-gradient-2:              #b91c1c;
+  --sf-gradient-3:              #dc2626;
+
+  /* App Navigation — Aramark accent shift (ink stays) */
+  --sf-nav-active:        #331c1f;
+  --sf-nav-hover:         #2b2628;
+  --sf-nav-accent:        #ef4444;
+  --sf-nav-accent-soft:   #fca5a5;
+  --sf-nav-accent-ring:   rgba(239, 68, 68, 0.25);
+  --sf-nav-badge-bg:      rgba(239, 68, 68, 0.2);
+  --sf-nav-badge-border:  rgba(239, 68, 68, 0.3);
+  --sf-nav-logo-shadow:   0px 2px 8px 0px rgba(185, 28, 28, 0.25);
+  --sf-header-eva-bg:     #fef2f2;
+  --sf-header-eva-border: #fee2e2;
+  --sf-header-eva-fg:     #b91c1c;
+  --sf-header-eva-icon:   #ef4444;
+  --sf-header-pill-bg:    #fef2f2;
+}
+
+/* ─── Aramark × Dark theme (tenant + theme matrix cell) ─── */
+[data-sf-tenant="aramark"][data-sf-theme="dark"] {
+  --sf-primary:                 #f87171;
+  --sf-primary-hover:           #fca5a5;
+  --sf-primary-pressed:         #fecaca;
+  --sf-primary-subtle:          #2a0f0f;
+  --sf-primary-muted:           #3a1515;
+  --sf-primary-foreground:      #0a0a0a;
+
+  --sf-secondary:               #f87171;
+  --sf-secondary-hover:         #fca5a5;
+  --sf-secondary-subtle:        #2a0f0f;
+  --sf-secondary-muted:         #3a1515;
+  --sf-accent:                  #fca5a5;
+
+  --eva-primary:                #f28b8b;
+  --eva-primary-soft:           rgba(242,139,139,0.14);
+  --eva-primary-subtle:         rgba(242,139,139,0.08);
+  --eva-primary-border:         rgba(242,139,139,0.28);
+  --eva-primary-hover:          rgba(242,139,139,0.18);
+  --eva-primary-active:         rgba(242,139,139,0.30);
+  --eva-primary-focus:          rgba(242,139,139,0.40);
+  --eva-primary-glow:           rgba(242,139,139,0.28);
+  --eva-on-primary:             #1a0f0f;
+
+  --sf-ai-bg:                   var(--eva-primary-subtle);
+  --sf-eva:                     var(--eva-primary);
+  --sf-ai-border:               var(--eva-primary-border);
+  --sf-ai-fg:                   var(--eva-primary);
+  --sf-ai-icon:                 var(--eva-primary);
+  --sf-ai-glow:                 var(--eva-primary-glow);
+
+  --sf-border-focus:            #fca5a5;
+  --sf-border-error:            #f87171;
+  --sf-focus-ring:              0 0 0 3px rgba(248, 113, 113, 0.45);
+  --sf-input-border-focus:      #f87171;
+  --sf-input-ring:              rgba(248, 113, 113, 0.4);
+
+  --sf-sidebar-item-hover:      rgba(239, 68, 68, 0.12);
+  --sf-sidebar-item-active:     rgba(239, 68, 68, 0.18);
+  --sf-sidebar-item-active-text: #fca5a5;
+  --sf-sidebar-icon-active:     #f87171;
+
+  --sf-gradient-1:              #2a0f0f;
+  --sf-gradient-2:              #7f1d1d;
+  --sf-gradient-3:              #b91c1c;
+}
+
+/* ─── Rating scale (kiosk smileys, CSAT 1–5) ─── */
+:root {
+  --sf-rating-1: #ef4444;  --sf-rating-1-bg: #fef2f2;
+  --sf-rating-2: #f97316;  --sf-rating-2-bg: #fff7ed;
+  --sf-rating-3: #eab308;  --sf-rating-3-bg: #fefce8;
+  --sf-rating-4: #22c55e;  --sf-rating-4-bg: #f0fdf4;
+  --sf-rating-5: #16a34a;  --sf-rating-5-bg: #dcfce7;
+}
