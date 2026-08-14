@@ -76,24 +76,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           borderBottom: '1px solid var(--sf-nav-divider)',
         }}
       >
-        <div
+        <img
+          src="/assets/logos/sf-logo-mark.png"
+          alt="ServeFirst"
           style={{
-            width: '34px',
-            height: '34px',
+            width: '32px',
+            height: '32px',
             borderRadius: 'var(--sf-radius)',
-            backgroundColor: tenant === 'aramark' ? '#ef4444' : 'var(--sf-brand-500)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: 'var(--sf-nav-logo-shadow)',
-            color: '#ffffff',
-            fontWeight: 800,
-            fontSize: '18px',
-            letterSpacing: '-0.05em',
+            objectFit: 'contain',
           }}
-        >
-          SF
-        </div>
+        />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <span style={{ fontSize: '15px', fontWeight: 700, letterSpacing: '-0.01em', color: 'var(--sf-nav-fg)' }}>
             ServeFirst
