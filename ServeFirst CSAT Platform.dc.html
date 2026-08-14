@@ -29,9 +29,11 @@
   [data-sf-skel]{animation:sfShimmer 1.4s ease-in-out infinite;background:var(--sf-background-tertiary);border-radius:var(--sf-radius);}
   @keyframes sfSpin{to{transform:rotate(360deg)}}
   [data-sf-spin]{animation:sfSpin 800ms linear infinite;}
-  /* Proposed addition to the design system: Sheet, Dialog and the placement preview
-     all need the same overlay scrim. Declared here until the system exports it. */
-  :root{--sf-overlay-scrim:rgba(16,24,40,0.35);}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+    [data-sf-skel]{animation:none;opacity:.8;}
+    [data-sf-spin]{animation:none;}
+  }
   /* DS Stepper (horizontal): its node row is full-width and left-aligned, so the
      numbered circle sits left of its centred label. Centre the node over the label. */
   [data-sf-component="stepper"][data-sf-orientation="horizontal"] > div > div:first-child{justify-content:center;}
@@ -68,6 +70,9 @@
             <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.02em;line-height:1.5;margin-bottom:4px">{{ pageTitle }}</h1>
             <p style="font-size:14px;color:var(--sf-foreground-secondary);max-width:70ch">{{ pageLead }}</p>
           </div>
+          <sc-if value="{{ isViewer }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Badge" variant="gray" hint-size="110px,24px">View only</x-import>
+          </sc-if>
           <sc-if value="{{ hasPageAction }}" hint-placeholder-val="{{ true }}">
             <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="primary" onClick="{{ onPageAction }}" style="{{ pageActionStyle }}" hint-size="auto,40px">{{ pageActionLabel }}</x-import>
           </sc-if>
@@ -148,9 +153,7 @@
                                     <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Icon" name="{{ ch.icon }}" size="md" hint-size="20px,20px"></x-import>
                                   </span>
                                   <sc-if value="{{ ch.selected }}" hint-placeholder-val="{{ false }}">
-                                    <span aria-hidden="true" style="width:22px;height:22px;border-radius:var(--sf-radius-full);background:var(--sf-primary);color:var(--sf-primary-foreground);display:flex;align-items:center;justify-content:center">
-                                      <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Icon" name="check" size="xs" hint-size="12px,12px"></x-import>
-                                    </span>
+                                    <dc-import name="SelectionCheck" hint-size="22px,22px"></dc-import>
                                   </sc-if>
                                 </div>
                                 <div style="font-size:16px;font-weight:600;margin-top:16px;line-height:1.5">{{ ch.title }}</div>
@@ -194,9 +197,7 @@
                                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px">
                                   <span style="{{ t.sourceStyle }}">{{ t.source }}</span>
                                   <sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}">
-                                    <span aria-hidden="true" style="width:22px;height:22px;border-radius:var(--sf-radius-full);background:var(--sf-primary);color:var(--sf-primary-foreground);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                                      <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Icon" name="check" size="xs" hint-size="12px,12px"></x-import>
-                                    </span>
+                                    <dc-import name="SelectionCheck" hint-size="22px,22px"></dc-import>
                                   </sc-if>
                                 </div>
                                 <div style="font-size:16px;font-weight:600;line-height:1.5;text-wrap:pretty">{{ t.name }}</div>
@@ -444,9 +445,7 @@
                                   <div style="font-size:14px;color:var(--sf-foreground-secondary);line-height:1.5;margin-top:2px">{{ tm.desc }}</div>
                                 </div>
                                 <sc-if value="{{ tm.selected }}" hint-placeholder-val="{{ false }}">
-                                  <span aria-hidden="true" style="width:22px;height:22px;flex-shrink:0;border-radius:var(--sf-radius-full);background:var(--sf-primary);color:var(--sf-primary-foreground);display:flex;align-items:center;justify-content:center">
-                                    <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Icon" name="check" size="xs" hint-size="12px,12px"></x-import>
-                                  </span>
+                                  <dc-import name="SelectionCheck" hint-size="22px,22px"></dc-import>
                                 </sc-if>
                               </div>
                             </div>
@@ -482,7 +481,7 @@
                             <div style="font-size:12px;font-weight:600;color:var(--sf-foreground-muted);margin-bottom:12px">Preview</div>
                             <div style="{{ deviceFrame }}">
                               <div style="{{ deviceChrome }}">
-                                <span style="width:8px;height:8px;border-radius:50%;background:var(--sf-border-strong)"></span>
+                                <span style="width:8px;height:8px;border-radius:var(--sf-radius-full);background:var(--sf-border-strong)"></span>
                                 <span style="flex:1;height:8px;border-radius:var(--sf-radius-full);background:var(--sf-border)"></span>
                               </div>
                               <div style="{{ deviceBody }}">
@@ -492,7 +491,7 @@
                                   <span style="height:10px;width:55%;border-radius:var(--sf-radius-full);background:var(--sf-border)"></span>
                                 </div>
                                 <sc-if value="{{ showScrim }}" hint-placeholder-val="{{ false }}">
-                                  <div style="position:absolute;inset:0;background:var(--sf-overlay-scrim)"></div>
+                                  <div style="position:absolute;inset:0;background:var(--sf-overlay)"></div>
                                 </sc-if>
                                 <div style="{{ surveyCardStyle }}">
                                   <div style="font-size:12px;font-weight:600;line-height:1.4;color:var(--sf-foreground)">How did we do?</div>
@@ -754,13 +753,18 @@
               </sc-if>
             </div>
 
+            <sc-if value="{{ activateError }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:32px">
+                <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Alert" variant="danger" title="Activation failed — the campaign is still a draft" hint-size="100%,72px">{{ activateError }}</x-import>
+              </div>
+            </sc-if>
             <div style="{{ builderFooter }}">
               <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
                 <span style="font-size:12px;color:var(--sf-foreground-muted)">{{ footNote }}</span>
               </sc-if>
               <div style="{{ footActions }}">
                 <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="ghost" onClick="{{ onBack }}" style="{{ footBtn }}" hint-size="auto,40px">{{ backLabel }}</x-import>
-                <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="secondary" onClick="{{ onSaveDraft }}" style="{{ footBtn }}" hint-size="auto,40px">Save draft</x-import>
+                <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="secondary" disabled="{{ isViewer }}" onClick="{{ onSaveDraft }}" style="{{ footBtn }}" hint-size="auto,40px">Save draft</x-import>
                 <span title="{{ nextTip }}" style="{{ nextWrap }}">
                   <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="primary" disabled="{{ nextDisabled }}" onClick="{{ onNext }}" style="{{ nextBtn }}" hint-size="auto,40px">{{ nextLabel }}</x-import>
                 </span>
@@ -850,7 +854,7 @@
                 <div style="display:grid;gap:12px;margin:24px 0">
                   <sc-for list="{{ wgOutline }}" as="o" hint-placeholder-count="4">
                     <div style="display:flex;align-items:center;gap:12px">
-                      <span style="width:28px;height:28px;flex-shrink:0;border-radius:999px;background:var(--sf-primary-subtle);color:var(--sf-primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">{{ o.n }}</span>
+                      <span style="width:28px;height:28px;flex-shrink:0;border-radius:var(--sf-radius-full);background:var(--sf-primary-subtle);color:var(--sf-primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">{{ o.n }}</span>
                       <div style="font-size:14px;line-height:1.5"><strong style="font-weight:500">{{ o.title }}</strong> <span style="color:var(--sf-foreground-secondary)">— {{ o.desc }}</span></div>
                     </div>
                   </sc-for>
@@ -885,7 +889,7 @@
               <div role="radiogroup" aria-label="Survey placement" style="display:grid;gap:8px;align-content:start">
                 <sc-for list="{{ wgPlacements }}" as="p" hint-placeholder-count="5">
                   <div style="{{ p.rowStyle }}">
-                    <span aria-hidden="true" style="width:36px;height:26px;flex-shrink:0;border:1px solid var(--sf-border-strong);border-radius:3px;background:var(--sf-background);position:relative;display:block">
+                    <span aria-hidden="true" style="width:36px;height:26px;flex-shrink:0;border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius-xs);background:var(--sf-background);position:relative;display:block">
                       <span style="{{ p.diagram }}"></span>
                     </span>
                     <div style="min-width:0;flex:1">
@@ -898,23 +902,23 @@
                 <div style="font-size:12px;color:var(--sf-foreground-muted);line-height:1.5;margin-bottom:8px">Live preview</div>
                 <div style="border:1px solid var(--sf-border-strong);border-radius:var(--sf-radius);overflow:hidden;background:var(--sf-background)">
                   <div style="height:22px;background:var(--sf-background-secondary);border-bottom:1px solid var(--sf-border);display:flex;align-items:center;gap:4px;padding:0 8px">
-                    <span style="width:6px;height:6px;border-radius:50%;background:var(--sf-border-strong)"></span>
-                    <span style="width:6px;height:6px;border-radius:50%;background:var(--sf-border-strong)"></span>
-                    <span style="width:6px;height:6px;border-radius:50%;background:var(--sf-border-strong)"></span>
+                    <span style="width:6px;height:6px;border-radius:var(--sf-radius-full);background:var(--sf-border-strong)"></span>
+                    <span style="width:6px;height:6px;border-radius:var(--sf-radius-full);background:var(--sf-border-strong)"></span>
+                    <span style="width:6px;height:6px;border-radius:var(--sf-radius-full);background:var(--sf-border-strong)"></span>
                   </div>
                   <div style="position:relative;height:230px;padding:12px;display:grid;gap:6px;align-content:start" aria-label="{{ wgPreviewAria }}" role="img">
-                    <span style="height:8px;width:60%;background:var(--sf-background-tertiary);border-radius:2px"></span>
-                    <span style="height:8px;width:85%;background:var(--sf-background-tertiary);border-radius:2px"></span>
-                    <span style="height:8px;width:72%;background:var(--sf-background-tertiary);border-radius:2px"></span>
-                    <span style="height:8px;width:40%;background:var(--sf-background-tertiary);border-radius:2px"></span>
+                    <span style="height:8px;width:60%;background:var(--sf-background-tertiary);border-radius:var(--sf-radius-xs)"></span>
+                    <span style="height:8px;width:85%;background:var(--sf-background-tertiary);border-radius:var(--sf-radius-xs)"></span>
+                    <span style="height:8px;width:72%;background:var(--sf-background-tertiary);border-radius:var(--sf-radius-xs)"></span>
+                    <span style="height:8px;width:40%;background:var(--sf-background-tertiary);border-radius:var(--sf-radius-xs)"></span>
                     <span style="{{ wgPreviewStyle }}">
                       <span style="display:block;font-size:9px;font-weight:600;line-height:1.3">How was your visit?</span>
                       <span style="display:flex;gap:3px;margin-top:5px">
-                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:rgba(255,255,255,0.35)"></span>
-                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:rgba(255,255,255,0.35)"></span>
-                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:rgba(255,255,255,0.35)"></span>
-                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:rgba(255,255,255,0.35)"></span>
-                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:rgba(255,255,255,0.35)"></span>
+                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:color-mix(in srgb, var(--sf-primary-foreground) 35%, transparent)"></span>
+                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:color-mix(in srgb, var(--sf-primary-foreground) 35%, transparent)"></span>
+                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:color-mix(in srgb, var(--sf-primary-foreground) 35%, transparent)"></span>
+                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:color-mix(in srgb, var(--sf-primary-foreground) 35%, transparent)"></span>
+                        <span style="width:10px;height:10px;border-radius:var(--sf-radius-sm);background:color-mix(in srgb, var(--sf-primary-foreground) 35%, transparent)"></span>
                       </span>
                     </span>
                   </div>
@@ -1070,8 +1074,18 @@
         </sc-if>
 
         <!-- Shared page table: campaigns · analytics · data sources -->
+        <sc-if value="{{ tableError }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--sf-card-bg);border:1px solid var(--sf-card-border);border-radius:var(--sf-radius-lg);box-shadow:var(--sf-shadow-xs);padding:64px 24px;text-align:center" aria-live="polite">
+            <div style="display:flex;justify-content:center;color:var(--sf-color-danger);margin-bottom:16px">
+              <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Icon" name="cloud-off" size="xl" hint-size="32px,32px"></x-import>
+            </div>
+            <div style="font-size:18px;font-weight:600;line-height:1.5;margin-bottom:8px">{{ tableErrorTitle }}</div>
+            <p style="font-size:14px;color:var(--sf-foreground-secondary);line-height:1.6;max-width:46ch;margin:0 auto 24px;text-wrap:pretty">{{ tableErrorBody }}</p>
+            <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.Button" variant="secondary" onClick="{{ onTableRetry }}" hint-size="auto,40px">Try again</x-import>
+          </div>
+        </sc-if>
         <sc-if value="{{ showPageTable }}" hint-placeholder-val="{{ true }}">
-          <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.DataGrid" columns="{{ grid.columns }}" rows="{{ grid.rows }}" row-key="{{ grid.rowKey }}" sort="{{ grid.sort }}" onSortChange="{{ grid.onSortChange }}" page="{{ grid.page }}" page-size="{{ grid.pageSize }}" total="{{ grid.total }}" onPageChange="{{ grid.onPageChange }}" toolbar="{{ grid.toolbar }}" density="comfortable" max-height="{{ 520 }}" empty-text="{{ grid.emptyText }}" hint-size="100%,420px"></x-import>
+          <x-import component-from-global-scope="ServeFirstDesignSystem_bf8a10.DataGrid" loading="{{ tableLoading }}" columns="{{ grid.columns }}" rows="{{ grid.rows }}" row-key="{{ grid.rowKey }}" sort="{{ grid.sort }}" onSortChange="{{ grid.onSortChange }}" page="{{ grid.page }}" page-size="{{ grid.pageSize }}" total="{{ grid.total }}" onPageChange="{{ grid.onPageChange }}" toolbar="{{ grid.toolbar }}" density="comfortable" max-height="{{ 520 }}" empty-text="{{ grid.emptyText }}" hint-size="100%,420px"></x-import>
         </sc-if>
       </div>
     </main>
@@ -1872,7 +1886,7 @@
     </div>
   </x-import>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Responsive&quot;},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cx-manager&quot;,&quot;it-manager&quot;],&quot;default&quot;:&quot;cx-manager&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Role&quot;},&quot;dsState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ready&quot;,&quot;empty&quot;,&quot;error&quot;],&quot;default&quot;:&quot;ready&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;States&quot;},&quot;forceTestError&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;States&quot;},&quot;smsState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;active&quot;,&quot;setup-required&quot;,&quot;auth-error&quot;,&quot;network-error&quot;,&quot;suspended&quot;,&quot;no-numbers&quot;,&quot;compliance-pending&quot;,&quot;compliance-rejected&quot;,&quot;test-failed&quot;],&quot;default&quot;:&quot;active&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SMS &amp; WhatsApp&quot;},&quot;waState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;active&quot;,&quot;not-connected&quot;,&quot;cancelled&quot;,&quot;permission-denied&quot;,&quot;session-expired&quot;,&quot;verification-in-review&quot;,&quot;verification-rejected&quot;,&quot;otp-locked&quot;,&quot;template-rejected&quot;],&quot;default&quot;:&quot;active&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SMS &amp; WhatsApp&quot;},&quot;widgetState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;connected&quot;,&quot;not-started&quot;,&quot;not-detected&quot;,&quot;partial&quot;,&quot;disabled&quot;,&quot;error&quot;],&quot;default&quot;:&quot;connected&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Website widget&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Responsive&quot;},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cx-manager&quot;,&quot;it-manager&quot;,&quot;viewer&quot;],&quot;default&quot;:&quot;cx-manager&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Role&quot;},&quot;tableState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;loading&quot;,&quot;error&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;States&quot;},&quot;forceActivateError&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;States&quot;},&quot;dsState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ready&quot;,&quot;empty&quot;,&quot;error&quot;],&quot;default&quot;:&quot;ready&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;States&quot;},&quot;forceTestError&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;States&quot;},&quot;smsState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;active&quot;,&quot;setup-required&quot;,&quot;auth-error&quot;,&quot;network-error&quot;,&quot;suspended&quot;,&quot;no-numbers&quot;,&quot;compliance-pending&quot;,&quot;compliance-rejected&quot;,&quot;test-failed&quot;],&quot;default&quot;:&quot;active&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SMS &amp; WhatsApp&quot;},&quot;waState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;active&quot;,&quot;not-connected&quot;,&quot;cancelled&quot;,&quot;permission-denied&quot;,&quot;session-expired&quot;,&quot;verification-in-review&quot;,&quot;verification-rejected&quot;,&quot;otp-locked&quot;,&quot;template-rejected&quot;],&quot;default&quot;:&quot;active&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;SMS &amp; WhatsApp&quot;},&quot;widgetState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;connected&quot;,&quot;not-started&quot;,&quot;not-detected&quot;,&quot;partial&quot;,&quot;disabled&quot;,&quot;error&quot;],&quot;default&quot;:&quot;connected&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Website widget&quot;}}">
 const CHANNELS = [
   { id: 'email', title: 'Email', icon: 'mail', desc: 'Send to customers with a verified email address.', cap: 10 },
   { id: 'sms', title: 'Text message', icon: 'message-square', desc: 'SMS or WhatsApp for short, high-response surveys.', cap: 5 },
@@ -2100,6 +2114,7 @@ function previewSlot(id) {
 class Component extends DCLogic {
   state = {
     view: 'campaigns', vw: 1440,
+    tableState: 'ready',
     // builder
     step: 1, s1open: 'type', channel: null, tmpl: null,
     source: 'ds-man',
@@ -2386,7 +2401,37 @@ class Component extends DCLogic {
     return this.state.vw < 768 ? 'mobile' : this.state.vw < 1024 ? 'tablet' : 'desktop';
   }
 
-  go(view) { this.setState({ view, dsOpen: false, dsCfgOpen: false, dsCfgNew: false, chOpen: null, wgOpen: false, discardOpen: false }); }
+  // Activation is server-confirmed: the campaign stays a draft until the provider
+  // accepts it, so failure re-enables the button and names what to do next.
+  activate() {
+    if (this.state.activating) return;
+    this.setState({ activating: true, activateError: '' });
+    clearTimeout(this._actT);
+    this._actT = setTimeout(() => {
+      if (this.props.forceActivateError) {
+        this.setState({
+          activating: false,
+          activateError: 'The messaging provider rejected the activation, so this campaign is still a draft. Nothing has been sent. Check the channel connection, then activate again.',
+        });
+      } else {
+        this.setState({ activating: false, activatedOpen: true });
+      }
+    }, 900);
+  }
+
+  go(view) {
+    const table = view === 'campaigns' || view === 'analytics' || view === 'ds';
+    this.setState({ view, dsOpen: false, dsCfgOpen: false, dsCfgNew: false, chOpen: null, wgOpen: false, discardOpen: false });
+    if (table) this.loadTable();
+  }
+
+  // Fetches the rows behind the shared page table. Failure keeps the last known
+  // rows off screen and offers a retry rather than an empty table.
+  loadTable() {
+    clearTimeout(this._tableT);
+    this.setState({ tableState: 'loading' });
+    this._tableT = setTimeout(() => this.setState({ tableState: 'ready' }), 550);
+  }
 
   // Cell renderers shared by DataGrid and Table column defs.
   strongCell(sub) {
@@ -2453,7 +2498,7 @@ class Component extends DCLogic {
           { key: 'status', label: 'Status', width: 160, sortable: true, render: this.badgeCell('tone') },
           { key: 'responses', label: 'Responses', width: 130, sortable: true, hidden: mobile },
           { key: 'updated', label: 'Updated', width: 140, sortable: true, hidden: mobile },
-          { key: 'actions', label: '', width: 90, render: this.actionCell([{ label: 'Open', onClick: () => this.setState({ view: 'builder', step: 1 }) }]) },
+          { key: 'actions', label: '', width: 90, render: this.actionCell([{ label: this.props.role === 'viewer' ? 'View' : 'Open', onClick: () => this.setState({ view: 'builder', step: 1 }) }]) },
         ],
         rows: slice(CAMPAIGNS.map(c => Object.assign({}, c, { rateNote: c.rate + ' response rate' }))),
         rowKey: r => r.id,
@@ -2795,11 +2840,11 @@ class Component extends DCLogic {
     }));
 
     const PLACEMENTS = [
-      { id: 'center', label: 'Centre', desc: 'In the middle of the screen', diag: 'position:absolute;left:9px;top:7px;width:18px;height:12px;border-radius:2px;background:var(--sf-primary)', prev: 'left:50%;top:50%;transform:translate(-50%,-50%);width:120px' },
-      { id: 'top', label: 'Top bar', desc: 'Across the top of the page', diag: 'position:absolute;left:2px;top:2px;right:2px;height:6px;border-radius:2px;background:var(--sf-primary)', prev: 'left:12px;right:12px;top:12px' },
-      { id: 'bottom', label: 'Bottom bar', desc: 'Across the bottom of the page', diag: 'position:absolute;left:2px;bottom:2px;right:2px;height:6px;border-radius:2px;background:var(--sf-primary)', prev: 'left:12px;right:12px;bottom:12px' },
-      { id: 'left', label: 'Left sidebar', desc: 'Slides in from the left', diag: 'position:absolute;left:2px;top:2px;bottom:2px;width:9px;border-radius:2px;background:var(--sf-primary)', prev: 'left:12px;bottom:12px;width:120px' },
-      { id: 'right', label: 'Right sidebar', desc: 'Slides in from the right', diag: 'position:absolute;right:2px;top:2px;bottom:2px;width:9px;border-radius:2px;background:var(--sf-primary)', prev: 'right:12px;bottom:12px;width:120px' },
+      { id: 'center', label: 'Centre', desc: 'In the middle of the screen', diag: 'position:absolute;left:9px;top:7px;width:18px;height:12px;border-radius:var(--sf-radius-xs);background:var(--sf-primary)', prev: 'left:50%;top:50%;transform:translate(-50%,-50%);width:120px' },
+      { id: 'top', label: 'Top bar', desc: 'Across the top of the page', diag: 'position:absolute;left:2px;top:2px;right:2px;height:6px;border-radius:var(--sf-radius-xs);background:var(--sf-primary)', prev: 'left:12px;right:12px;top:12px' },
+      { id: 'bottom', label: 'Bottom bar', desc: 'Across the bottom of the page', diag: 'position:absolute;left:2px;bottom:2px;right:2px;height:6px;border-radius:var(--sf-radius-xs);background:var(--sf-primary)', prev: 'left:12px;right:12px;bottom:12px' },
+      { id: 'left', label: 'Left sidebar', desc: 'Slides in from the left', diag: 'position:absolute;left:2px;top:2px;bottom:2px;width:9px;border-radius:var(--sf-radius-xs);background:var(--sf-primary)', prev: 'left:12px;bottom:12px;width:120px' },
+      { id: 'right', label: 'Right sidebar', desc: 'Slides in from the right', diag: 'position:absolute;right:2px;top:2px;bottom:2px;width:9px;border-radius:var(--sf-radius-xs);background:var(--sf-primary)', prev: 'right:12px;bottom:12px;width:120px' },
     ];
     const placeIdx = Math.max(0, PLACEMENTS.map(p => p.id).indexOf(w.placement));
     const placements = PLACEMENTS.map(p => ({
@@ -2924,7 +2969,7 @@ class Component extends DCLogic {
       wgPagesMissing: [{ name: 'Checkout' }, { name: 'About' }],
 
       wgPlacements: placements,
-      wgPreviewStyle: 'position:absolute;' + current.prev + ';background:var(--sf-primary);color:var(--sf-primary-foreground);border-radius:6px;padding:8px 10px;box-shadow:var(--sf-shadow-md)',
+      wgPreviewStyle: 'position:absolute;' + current.prev + ';background:var(--sf-primary);color:var(--sf-primary-foreground);border-radius:var(--sf-radius-sm);padding:8px 10px;box-shadow:var(--sf-shadow-md)',
       wgPreviewAria: 'Preview: the survey appears at the ' + current.label.toLowerCase() + ' of the page.',
       wgTrigger: w.trigger, onWgTrigger: v => setW('trigger', val(v)), wgTriggerOptions: TRIGGERS,
       wgTriggerHasSeconds: w.trigger === 'seconds',
@@ -3397,8 +3442,12 @@ class Component extends DCLogic {
 
     const step1Incomplete = !(s.channel && s.tmpl);
     const noTrigger = onsite && !s.onsite.exitIntent.enabled && !s.onsite.timeOnPage.enabled && !s.onsite.afterCheckout.enabled;
-    const nextBlocked = (s.step === 1 && step1Incomplete) || (s.step === 2 && c.contactable <= 0) || (s.step === 3 && noTrigger);
-    const nextBlockReason = s.step === 1
+    const viewer = this.props.role === 'viewer';
+    const nextBlocked = viewer
+      || (s.step === 1 && step1Incomplete) || (s.step === 2 && c.contactable <= 0) || (s.step === 3 && noTrigger);
+    const nextBlockReason = viewer
+      ? 'Your account can view campaigns but not change them. A CX manager can activate this.'
+      : s.step === 1
       ? (s.channel ? 'Select a survey to continue' : 'Select a survey type to continue')
       : s.step === 2 ? 'No customers match these rules — loosen a condition to continue'
       : 'Turn on at least one trigger to continue';
@@ -3426,7 +3475,11 @@ class Component extends DCLogic {
       widget: { title: 'Website widget', lead: 'Connect your website to ServeFirst so you can show on-site surveys to your visitors.', action: '', crumbs: [{ label: 'Integrations', icon: 'plug' }, { label: 'Website widget' }] },
     };
     const meta = META[view] || META.campaigns;
-    const showPageTable = view === 'campaigns' || view === 'analytics' || (view === 'ds' && dsState === 'ready');
+    const tableView = view === 'campaigns' || view === 'analytics' || view === 'ds';
+    const tableState = this.props.tableState && this.props.tableState !== 'auto' ? this.props.tableState : s.tableState;
+    const tableError = tableView && tableState === 'error' && !(view === 'ds' && dsState !== 'ready');
+    const showPageTable = !tableError
+      && (view === 'campaigns' || view === 'analytics' || (view === 'ds' && dsState === 'ready'));
 
     return {
       nav: NAV,
@@ -3479,7 +3532,8 @@ class Component extends DCLogic {
       crumbStyle: { marginBottom: 16 },
       pageTitle: meta.title,
       pageLead: meta.lead,
-      hasPageAction: !!meta.action,
+      hasPageAction: !!meta.action && !viewer,
+      isViewer: viewer,
       pageActionLabel: meta.action,
       pageActionStyle: mobile ? { width: '100%', minHeight: 44 } : { minHeight: 40 },
       onPageAction: () => {
@@ -3510,6 +3564,13 @@ class Component extends DCLogic {
       ],
 
       showPageTable,
+      tableLoading: tableView && tableState === 'loading',
+      tableError,
+      tableErrorTitle: view === 'analytics'
+        ? "We couldn't load these responses"
+        : view === 'ds' ? "We couldn't load your data sources" : "We couldn't load your campaigns",
+      tableErrorBody: 'The request timed out before your rows came back. Nothing has changed — try again, and if it keeps failing your workspace admin can check the connection.',
+      onTableRetry: () => this.loadTable(),
       grid: this.pageGrid(view, mobile),
 
       noPlaceholder: '',
@@ -3541,16 +3602,22 @@ class Component extends DCLogic {
       nextBtn: mobile ? { width: '100%', minHeight: 48 } : { minHeight: 40 },
       backLabel: s.step === 1 ? 'Cancel' : '← Back',
       onBack: () => { if (s.step === 1) this.go('campaigns'); else this.setState({ step: s.step - 1 }); },
-      nextLabel: s.step === 5 ? (s.activateWhen === 'scheduled' ? 'Schedule campaign' : 'Activate campaign') : 'Next: ' + STEP_DEFS[s.step].label + ' →',
-      nextDisabled: nextBlocked,
+      nextLabel: s.step === 5
+        ? (s.activating
+            ? (s.activateWhen === 'scheduled' ? 'Scheduling…' : 'Activating…')
+            : (s.activateWhen === 'scheduled' ? 'Schedule campaign' : 'Activate campaign'))
+        : 'Next: ' + STEP_DEFS[s.step].label + ' →',
+      nextDisabled: nextBlocked || !!s.activating,
       nextTip: nextBlocked ? nextBlockReason : (s.step === 5 ? 'Activate this campaign' : 'Continue'),
       onNext: () => {
         if (nextBlocked) return;
         if (s.step === 5) {
           if (s.activateWhen === 'scheduled' && !s.activateDate) { this.setState({ activateTouched: true }); return; }
-          this.setState({ activatedOpen: true });
+          this.activate();
         } else this.setState({ step: s.step + 1 });
       },
+      activating: !!s.activating,
+      activateError: s.activateError || '',
       footNote: selT
         ? t('Draft saved automatically · {channel} · {survey}', { channel: LABELS[chId], survey: selT.name })
         : 'Draft saved automatically · nothing selected yet',

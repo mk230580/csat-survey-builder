@@ -1,0 +1,270 @@
+/* ═══════════════════════════════════════════════════════════
+   ServeFirst Design System — Global Tokens & Variables
+   Theme switching: [data-sf-theme="dark"]
+   Brand switching: [data-sf-tenant="aramark"]
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Brand scale ─── */
+:root {
+  --sf-brand-50:  #f5f0f7;
+  --sf-brand-100: #e8dbed;
+  --sf-brand-200: #d4bae0;
+  --sf-brand-300: #b891cc;
+  --sf-brand-400: #9966b3;
+  --sf-brand-500: #4a2257;   /* PRIMARY — SF Plum */
+  --sf-brand-600: #3d1c49;
+  --sf-brand-700: #31163b;
+  --sf-brand-800: #24102b;
+  --sf-brand-900: #180b1d;
+  --sf-brand-950: #0c060f;
+
+  /* Neutrals (zinc-based) */
+  --sf-neutral-50:  #fafafa;
+  --sf-neutral-100: #f5f5f5;
+  --sf-neutral-200: #e5e5e5;
+  --sf-neutral-300: #d4d4d4;
+  --sf-neutral-400: #a3a3a3;
+  --sf-neutral-500: #737373;
+  --sf-neutral-600: #525252;
+  --sf-neutral-700: #404040;
+  --sf-neutral-800: #262626;
+  --sf-neutral-900: #171717;
+  --sf-neutral-950: #0a0a0a;
+
+  /* Status / Semantics */
+  --sf-color-success:        #16a34a;
+  --sf-color-success-subtle: #f0fdf4;
+  --sf-color-success-muted:  #dcfce7;
+  --sf-color-success-text:   #15803d;
+
+  --sf-color-warning:        #eab308;
+  --sf-color-warning-subtle: #fefce8;
+  --sf-color-warning-muted:  #fef9c3;
+  --sf-color-warning-text:   #854d0e;
+
+  --sf-color-danger:         #dc2626;
+  --sf-color-danger-subtle:  #fef2f2;
+  --sf-color-danger-muted:   #fee2e2;
+  --sf-color-danger-text:    #b91c1c;
+
+  --sf-color-info:           #2563eb;
+  --sf-color-info-subtle:    #eff6ff;
+  --sf-color-info-muted:     #dbeafe;
+  --sf-color-info-text:      #1d4ed8;
+
+  /* Light Theme (default) */
+  --sf-background:              #ffffff;
+  --sf-background-secondary:    #fafafa;
+  --sf-background-tertiary:     #f5f5f5;
+  --sf-background-brand-subtle: var(--sf-brand-50);
+  --sf-background-brand-strong: var(--sf-brand-800);
+
+  --sf-foreground:              #171717;
+  --sf-foreground-secondary:    #525252;
+  --sf-foreground-muted:        #737373;
+  --sf-foreground-disabled:     #a3a3a3;
+  --sf-foreground-on-brand:     #ffffff;
+
+  --sf-border:                  #e5e5e5;
+  --sf-border-strong:           #d4d4d4;
+  --sf-border-subtle:           #f0f0f0;
+  --sf-border-focus:            var(--sf-primary);
+  --sf-border-error:            var(--sf-color-danger);
+  --sf-border-success:          var(--sf-color-success);
+
+  --sf-focus-ring:              0 0 0 3px rgba(74, 34, 87, 0.35);
+
+  --sf-primary:                 var(--sf-brand-500);
+  --sf-primary-hover:           var(--sf-brand-600);
+  --sf-primary-pressed:         var(--sf-brand-700);
+  --sf-primary-subtle:          var(--sf-brand-50);
+  --sf-primary-muted:           var(--sf-brand-100);
+  --sf-primary-foreground:      #ffffff;
+
+  --sf-secondary:               #9341DF;
+  --sf-secondary-hover:         #7d2fc4;
+  --sf-secondary-subtle:        #f6eefe;
+  --sf-secondary-muted:         #ecdcfb;
+  --sf-accent:                  #DA35FF;
+  --sf-accent-900:              #501B6C;
+
+  /* Eva AI Assistant */
+  --eva-primary:                var(--sf-accent-900);
+  --eva-primary-soft:           rgba(80,27,108,0.08);
+  --eva-primary-subtle:         rgba(80,27,108,0.04);
+  --eva-primary-border:         rgba(80,27,108,0.18);
+  --eva-primary-hover:          rgba(80,27,108,0.12);
+  --eva-primary-active:         rgba(80,27,108,0.22);
+  --eva-primary-focus:          rgba(80,27,108,0.32);
+  --eva-primary-glow:           rgba(80,27,108,0.20);
+  --eva-on-primary:             #ffffff;
+
+  --sf-eva:                     var(--eva-primary);
+  --sf-ai-bg:                   var(--eva-primary-subtle);
+  --sf-ai-border:               var(--eva-primary-border);
+  --sf-ai-fg:                   var(--eva-primary);
+  --sf-ai-icon:                 var(--eva-primary);
+  --sf-ai-glow:                 var(--eva-primary-glow);
+
+  /* Component surfaces */
+  --sf-card-bg:                 #ffffff;
+  --sf-card-border:             #e5e5e5;
+  --sf-card-foreground:         #171717;
+
+  --sf-input-bg:                #ffffff;
+  --sf-input-border:            #d4d4d4;
+  --sf-input-border-focus:      var(--sf-brand-500);
+  --sf-input-ring:              rgba(74, 34, 87, 0.2);
+  --sf-input-placeholder:       #a3a3a3;
+
+  --sf-sidebar-bg:              #ffffff;
+  --sf-sidebar-border:          #e5e5e5;
+  --sf-sidebar-item-hover:      var(--sf-brand-50);
+  --sf-sidebar-item-active:     var(--sf-brand-100);
+  --sf-sidebar-item-active-text:var(--sf-brand-700);
+  --sf-sidebar-icon:            #737373;
+  --sf-sidebar-icon-active:     var(--sf-brand-600);
+
+  /* Dark Navigation / Dark Sidebar Tokens */
+  --sf-nav-bg:                  #12121a;
+  --sf-nav-border:              #2a2735;
+  --sf-nav-surface:             #1a1a24;
+  --sf-nav-divider:             #221f2c;
+  --sf-nav-fg:                  #f4f1f8;
+  --sf-nav-fg-secondary:        #cfcbd8;
+  --sf-nav-fg-muted:            #a49fb0;
+  --sf-nav-fg-faint:            #6e6a7a;
+  --sf-nav-section:             #635f70;
+  --sf-nav-hover:               #2b2639;
+  --sf-nav-active:              #2a1f33;
+  --sf-nav-accent:              #b780d8;
+  --sf-nav-accent-soft:         #d9b9f2;
+  --sf-nav-accent-ring:         rgba(183, 128, 216, 0.25);
+  --sf-nav-badge-bg:            rgba(183, 128, 216, 0.2);
+  --sf-nav-badge-border:        rgba(183, 128, 216, 0.3);
+  --sf-nav-logo-shadow:         0px 2px 8px 0px rgba(143, 99, 170, 0.25);
+  --sf-nav-surface-raised:      #22222e;
+  --sf-nav-danger:              #ff8872;
+
+  /* Header */
+  --sf-header-bg:               #ffffff;
+  --sf-header-border:           #dce1ef;
+  --sf-header-fg:               #324054;
+  --sf-header-fg-muted:         #768ea7;
+  --sf-header-kbd:              #8c96b0;
+  --sf-header-search-bg:        #fcfcfc;
+  --sf-header-ink:              #0d101c;
+  --sf-header-desc:             #61677f;
+  --sf-header-eva-bg:           #f3e8fa;
+  --sf-header-eva-border:       #e6d5f2;
+  --sf-header-eva-fg:           #6f4e86;
+  --sf-header-eva-icon:         #8f63aa;
+  --sf-header-pill-bg:          #faf1ff;
+  --sf-header-unread-bg:        #fcfafe;
+  --sf-header-row-border:       #efefef;
+  --sf-header-pop-shadow:       0px 12px 32px 0px rgba(13, 16, 28, 0.12);
+
+  /* Typography */
+  --sf-font-sans:               'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sf-font-data:               'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-mono:               'Fira Code', ui-monospace, monospace;
+
+  /* Spacing */
+  --sf-space-0:                 0px;
+  --sf-space-1:                 4px;
+  --sf-space-2:                 8px;
+  --sf-space-3:                 12px;
+  --sf-space-4:                 16px;
+  --sf-space-5:                 20px;
+  --sf-space-6:                 24px;
+  --sf-space-8:                 32px;
+  --sf-space-10:                40px;
+  --sf-space-12:                48px;
+  --sf-space-16:                64px;
+
+  /* Radius */
+  --sf-radius-xs:               2px;
+  --sf-radius-sm:               4px;
+  --sf-radius-md:               6px;
+  --sf-radius:                  8px;
+  --sf-radius-lg:               12px;
+  --sf-radius-xl:               16px;
+  --sf-radius-2xl:              24px;
+  --sf-radius-full:             9999px;
+
+  /* Shadows */
+  --sf-shadow-xs:               0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --sf-shadow-sm:               0 1px 3px 0 rgba(16, 24, 40, 0.1), 0 1px 2px -1px rgba(16, 24, 40, 0.1);
+  --sf-shadow-md:               0 4px 6px -1px rgba(16, 24, 40, 0.1), 0 2px 4px -2px rgba(16, 24, 40, 0.1);
+  --sf-shadow-lg:               0 10px 15px -3px rgba(16, 24, 40, 0.1), 0 4px 6px -4px rgba(16, 24, 40, 0.1);
+  --sf-shadow-xl:               0 20px 25px -5px rgba(16, 24, 40, 0.1), 0 8px 10px -6px rgba(16, 24, 40, 0.1);
+  --sf-shadow-brand:            0 0 0 3px rgba(74, 34, 87, 0.25);
+  --sf-shadow-brand-strong:     0 0 0 4px rgba(74, 34, 87, 0.35);
+
+  /* Transitions */
+  --sf-transition-fast:         130ms cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-transition-normal:       200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-transition-slow:         300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Dark Theme Overrides ─── */
+[data-sf-theme="dark"] {
+  --sf-background:              #0a0a0a;
+  --sf-background-secondary:    #171717;
+  --sf-background-tertiary:     #262626;
+  --sf-background-brand-subtle: var(--sf-brand-950);
+  --sf-background-brand-strong: var(--sf-brand-500);
+
+  --sf-foreground:              #fafafa;
+  --sf-foreground-secondary:    #a3a3a3;
+  --sf-foreground-muted:        #737373;
+  --sf-foreground-disabled:     #525252;
+
+  --sf-border:                  rgba(255, 255, 255, 0.1);
+  --sf-border-strong:           rgba(255, 255, 255, 0.15);
+  --sf-border-subtle:           rgba(255, 255, 255, 0.06);
+  --sf-border-focus:            var(--sf-brand-300);
+  --sf-border-error:            #f87171;
+  --sf-border-success:          #4ade80;
+
+  --sf-card-bg:                 #171717;
+  --sf-card-border:             rgba(255, 255, 255, 0.1);
+  --sf-card-foreground:         #fafafa;
+
+  --sf-input-bg:                #1f1f1f;
+  --sf-input-border:            #333333;
+  --sf-input-border-focus:      var(--sf-brand-400);
+  --sf-input-ring:              rgba(184, 145, 204, 0.3);
+  --sf-input-placeholder:       #525252;
+
+  --sf-sidebar-bg:              #12121a;
+  --sf-sidebar-border:          #2a2735;
+
+  --sf-header-bg:               #12121a;
+  --sf-header-border:           #2a2735;
+  --sf-header-fg:               #cfcbd8;
+  --sf-header-fg-muted:         #a49fb0;
+  --sf-header-kbd:              #6e6a7a;
+  --sf-header-search-bg:        #1a1a24;
+  --sf-header-ink:              #f4f1f8;
+  --sf-header-desc:             #a49fb0;
+  --sf-header-eva-bg:           #2a1f33;
+  --sf-header-eva-border:       #4a2257;
+  --sf-header-eva-fg:           #d9b9f2;
+  --sf-header-eva-icon:         #b780d8;
+  --sf-header-pill-bg:          #2a1f33;
+  --sf-header-unread-bg:        #1a1a24;
+  --sf-header-row-border:       #221f2c;
+  --sf-header-pop-shadow:       0px 12px 32px 0px rgba(0, 0, 0, 0.45);
+}
+
+/* ─── Aramark Tenant Override ─── */
+[data-sf-tenant="aramark"] {
+  --sf-primary:                 #ef4444;
+  --sf-primary-hover:           #dc2626;
+  --sf-primary-pressed:         #b91c1c;
+  --sf-primary-subtle:          #fef2f2;
+  --sf-primary-muted:           #fee2e2;
+  --sf-focus-ring:              0 0 0 3px rgba(239, 68, 68, 0.35);
+  --sf-shadow-brand:            0 0 0 3px rgba(239, 68, 68, 0.25);
+}

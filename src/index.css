@@ -1,0 +1,116 @@
+@import './tokens/tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--sf-font-sans);
+  background-color: var(--sf-background-secondary);
+  color: var(--sf-foreground);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--sf-primary);
+  text-decoration: none;
+  transition: color var(--sf-transition-fast);
+}
+
+a:hover {
+  color: var(--sf-primary-hover);
+  text-decoration: underline;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--sf-focus-ring);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sf-neutral-300);
+  border-radius: var(--sf-radius-full);
+}
+[data-sf-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--sf-neutral-700);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sf-neutral-400);
+}
+
+/* Shimmer & Spin animations */
+@keyframes sfShimmer {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+
+@keyframes sfSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sfPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(0.98); }
+}
+
+@keyframes sfSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sfSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sfFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: sfFadeIn 180ms ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: sfSlideDown 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: sfSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tabular nums for stats & IDs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,3 +1,9 @@
+# Node / Vite
+node_modules
+dist
+dist-ssr
+*.local
+
 # System files
 Thumbs.db
 .DS_Store
